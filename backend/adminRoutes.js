@@ -1049,4 +1049,29 @@ router.get("/api/admin/casamentos/:id/credenciais", async (req,res) => {
   }
 });
 
+
+const { enviarTextoWhatsApp } = require("./services/whatsapp");
+
+// Envio manual protegido: somente usuários administradores autenticados.
+router.post("/api/admin/whatsapp/mensagens", async (req, res) => {
+  try {
+    const resultado = await enviarTextoWhatsApp({
+      destinatario: req.body.destinatario,
+      texto: req.body.texto
+    });
+
+    return res.status(200).json({
+      ok: true,
+      mensagem: "Mensagem enviada pela WhatsApp Cloud API.",
+      ...resultado
+    });
+  } catch (erro) {
+    console.error("Erro no envio manual WhatsApp:", erro.message);
+    return res.status(erro.status || 502).json({
+      erro: erro.message || "Não foi possível enviar a mensagem.",
+      codigoMeta: erro.metaCode || null
+    });
+  }
+});
+
 module.exports = router;
