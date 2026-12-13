@@ -74,6 +74,17 @@ async function gerarRespostaAzgard({ conversaId, mensagemAtual }) {
 }
 
 async function responderMensagemRecebida({ conversaId, destinatario, mensagem }) {
+  // Por segurança, a primeira ativação responde somente ao telefone de teste.
+  // Para liberar clientes depois, defina WHATSAPP_AI_TEST_MODE=false no Render.
+  const modoTeste = String(process.env.WHATSAPP_AI_TEST_MODE || "true").toLowerCase() !== "false";
+  if (modoTeste) {
+    const telefoneTeste = String(process.env.WHATSAPP_TEST_RECIPIENT || "").replace(/\\D/g, "");
+    const telefoneRecebido = String(destinatario || "").replace(/\\D/g, "");
+    if (!telefoneTeste || telefoneRecebido !== telefoneTeste) {
+      return { ignorada: true, motivo: "modo_teste" };
+    }
+  }
+
   const { rows } = await pool.query(
     "SELECT status FROM whatsapp_conversas WHERE id = $1 LIMIT 1",
     [conversaId]
