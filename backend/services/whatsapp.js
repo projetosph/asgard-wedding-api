@@ -11,10 +11,10 @@ async function enviarTextoWhatsApp({ destinatario, texto }) {
     throw error;
   }
 
-  const numero = String(destinatario || "").replace(/\\D/g, "");
+  const numero = String(destinatario || "").replace(/\D/g, "");
   const mensagem = String(texto || "").trim();
 
-  if (!/^\\d{8,15}$/.test(numero)) {
+  if (!/^\d{8,15}$/.test(numero)) {
     const error = new Error("Destinatário inválido. Informe o número com DDI, somente dígitos.");
     error.status = 400;
     throw error;
@@ -51,7 +51,7 @@ async function enviarTextoWhatsApp({ destinatario, texto }) {
     const error = new Error(
       data?.error?.message || "A Meta recusou o envio da mensagem."
     );
-    error.status = response.status === 401 || response.status === 403 ? 502 : 502;
+    error.status = 502;
     error.metaCode = data?.error?.code || null;
     throw error;
   }
@@ -63,8 +63,7 @@ async function enviarTextoWhatsApp({ destinatario, texto }) {
     throw error;
   }
 
-  // Persistência é posterior ao envio: uma falha no banco não deve provocar
-  // reenvio automático da mesma mensagem e gerar duplicidade para o cliente.
+  // Persistência posterior ao envio evita repetir uma mensagem já aceita pela Meta.
   try {
     const client = await pool.connect();
     try {
