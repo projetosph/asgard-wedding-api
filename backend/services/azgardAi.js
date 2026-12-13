@@ -78,8 +78,8 @@ async function responderMensagemRecebida({ conversaId, destinatario, mensagem })
   // Para liberar clientes depois, defina WHATSAPP_AI_TEST_MODE=false no Render.
   const modoTeste = String(process.env.WHATSAPP_AI_TEST_MODE || "true").toLowerCase() !== "false";
   if (modoTeste) {
-    const telefoneTeste = String(process.env.WHATSAPP_TEST_RECIPIENT || "").replace(/\\D/g, "");
-    const telefoneRecebido = String(destinatario || "").replace(/\\D/g, "");
+    const telefoneTeste = String(process.env.WHATSAPP_TEST_RECIPIENT || "").replace(/\D/g, "");
+    const telefoneRecebido = String(destinatario || "").replace(/\D/g, "");
     if (!telefoneTeste || telefoneRecebido !== telefoneTeste) {
       return { ignorada: true, motivo: "modo_teste" };
     }
