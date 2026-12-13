@@ -196,6 +196,9 @@ router.post("/api/whatsapp/webhook", async (req, res) => {
     }
 
     res.sendStatus(200);
+    if (respostasPendentes.length) {
+      console.log("[Azgard IA] Mensagens novas encaminhadas para resposta automática:", respostasPendentes.length);
+    }
     for (const pendente of respostasPendentes) {
       setImmediate(() => {
         responderMensagemRecebida({
