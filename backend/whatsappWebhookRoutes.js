@@ -1,6 +1,7 @@
 const express = require("express");
 const crypto = require("crypto");
 const { pool } = require("./db");
+const { responderMensagemRecebida } = require("./services/azgardAi");
 
 const router = express.Router();
 
@@ -68,7 +69,7 @@ async function salvarMensagemRecebida(message, contact, phoneNumberId) {
       ? new Date(timestamp * 1000)
       : new Date();
 
-    await client.query(
+    const mensagemInserida = await client.query(
       `INSERT INTO whatsapp_mensagens
          (conversa_id, wamid, direcao, tipo, conteudo, payload, enviada_em)
        VALUES ($1, $2, 'entrada', $3, $4, $5::jsonb, $6)
@@ -84,6 +85,7 @@ async function salvarMensagemRecebida(message, contact, phoneNumberId) {
     );
 
     await client.query("COMMIT");
+    return { conversaId, waId, wamid, conteudo: extrairConteudo(message), inserida: mensagemInserida.rowCount > 0 };
   } catch (error) {
     await client.query("ROLLBACK");
     throw error;
@@ -166,6 +168,7 @@ router.post("/api/whatsapp/webhook", async (req, res) => {
   }
 
   try {
+    const respostasPendentes = [];
     for (const entry of payload.entry) {
       for (const change of entry.changes || []) {
         const value = change.value || {};
@@ -176,7 +179,14 @@ router.post("/api/whatsapp/webhook", async (req, res) => {
             item => String(item.wa_id || "") === String(message.from || "")
           ) || null;
 
-          await salvarMensagemRecebida(message, contact, phoneNumberId);
+          const salva = await salvarMensagemRecebida(message, contact, phoneNumberId);
+          if (
+            salva?.inserida &&
+            ["text", "button", "interactive"].includes(String(message.type || "")) &&
+            salva.conteudo
+          ) {
+            respostasPendentes.push(salva);
+          }
         }
 
         for (const status of value.statuses || []) {
@@ -185,7 +195,19 @@ router.post("/api/whatsapp/webhook", async (req, res) => {
       }
     }
 
-    return res.sendStatus(200);
+    res.sendStatus(200);
+    for (const pendente of respostasPendentes) {
+      setImmediate(() => {
+        responderMensagemRecebida({
+          conversaId: pendente.conversaId,
+          destinatario: pendente.waId,
+          mensagem: pendente.conteudo
+        }).catch(error => {
+          console.error("Falha na resposta automática da Azgard:", error.message);
+        });
+      });
+    }
+    return;
   } catch (error) {
     // Retornar 500 permite que a Meta tente entregar o evento novamente.
     console.error("Falha ao processar webhook WhatsApp:", error.message);
