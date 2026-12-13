@@ -38,7 +38,7 @@ CREATE INDEX IF NOT EXISTS idx_whatsapp_conversas_status
   ON whatsapp_conversas(status);
 
 CREATE INDEX IF NOT EXISTS idx_whatsapp_mensagens_conversa_data
-  ON whatsapp_mensagens(conversa_id, criada_em DESC);
+  ON whatsapp_mensagens(conversa_id, criado_em DESC);
 
 CREATE INDEX IF NOT EXISTS idx_whatsapp_mensagens_wamid
   ON whatsapp_mensagens(wamid);
