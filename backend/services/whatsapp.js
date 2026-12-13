@@ -11,16 +11,16 @@ async function enviarTextoWhatsApp({ destinatario, texto }) {
     throw error;
   }
 
-  if (!/^v\\d+\\.\\d+$/.test(apiVersion)) {
+  if (!/^v\d+\.\d+$/.test(apiVersion)) {
     const error = new Error("WHATSAPP_GRAPH_API_VERSION inválida.");
     error.status = 500;
     throw error;
   }
 
-  const numero = String(destinatario || "").replace(/\\D/g, "");
+  const numero = String(destinatario || "").replace(/\D/g, "");
   const mensagem = String(texto || "").trim();
 
-  if (!/^\\d{8,15}$/.test(numero)) {
+  if (!/^\d{8,15}$/.test(numero)) {
     const error = new Error("Destinatário inválido. Informe o número com DDI, somente dígitos.");
     error.status = 400;
     throw error;
