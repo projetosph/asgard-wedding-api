@@ -19,7 +19,8 @@ async function gerarRespostaAzgard({ conversaId, mensagemAtual }) {
     throw error;
   }
 
-  const model = process.env.OPENAI_MODEL || "gpt-4.1-mini";
+  // Modelo econômico para atendimento frequente e respostas curtas.
+  const model = process.env.OPENAI_MODEL || "gpt-6-luna";
   const { rows } = await pool.query(
     `SELECT direcao, conteudo
      FROM whatsapp_mensagens
@@ -50,12 +51,12 @@ async function gerarRespostaAzgard({ conversaId, mensagemAtual }) {
     },
     body: JSON.stringify({
       model,
+      reasoning_effort: "none",
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
         ...historico
       ],
-      max_tokens: 350,
-      temperature: 0.5
+      max_completion_tokens: 350
     }),
     signal: AbortSignal.timeout(25000)
   });
