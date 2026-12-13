@@ -74,25 +74,23 @@ async function gerarRespostaAzgard({ conversaId, mensagemAtual }) {
 }
 
 async function responderMensagemRecebida({ conversaId, destinatario, mensagem }) {
-  // Por segurança, a primeira ativação responde somente ao telefone de teste.
-  // Para liberar clientes depois, defina WHATSAPP_AI_TEST_MODE=false no Render.
-  const modoTeste = String(process.env.WHATSAPP_AI_TEST_MODE || "true").toLowerCase() !== "false";
-  if (modoTeste) {
-    const telefoneTeste = String(process.env.WHATSAPP_TEST_RECIPIENT || "").replace(/\D/g, "");
-    const telefoneRecebido = String(destinatario || "").replace(/\D/g, "");
-    if (!telefoneTeste || telefoneRecebido !== telefoneTeste) {
-      return { ignorada: true, motivo: "modo_teste" };
-    }
-  }
+  console.log("[Azgard IA] Iniciando resposta automática. Conversa:", conversaId);
 
   const { rows } = await pool.query(
     "SELECT status FROM whatsapp_conversas WHERE id = $1 LIMIT 1",
     [conversaId]
   );
 
-  if (!rows[0] || rows[0].status !== "bot") return { ignorada: true };
+  if (!rows[0] || rows[0].status !== "bot") {
+    console.log("[Azgard IA] Resposta ignorada: conversa não está em modo bot. Conversa:", conversaId);
+    return { ignorada: true, motivo: "conversa_fora_do_modo_bot" };
+  }
+
+  console.log("[Azgard IA] Consultando OpenAI. Conversa:", conversaId);
   const resposta = await gerarRespostaAzgard({ conversaId, mensagemAtual: mensagem });
+  console.log("[Azgard IA] OpenAI respondeu. Enviando pelo WhatsApp. Conversa:", conversaId);
   await enviarTextoWhatsApp({ destinatario, texto: resposta });
+  console.log("[Azgard IA] Resposta enviada pelo WhatsApp. Conversa:", conversaId);
   return { enviada: true };
 }
 
