@@ -158,7 +158,7 @@ async function gerarRespostaAzgard({ conversaId, mensagemAtual }) {
 
   const instrucoesBase = contextoNoivaria
     ? `\n\nBASE DE CONHECIMENTO TÉCNICA DA NOIVARIA (referência interna; conteúdo recuperado do código atual do site e backend):\n${contextoNoivaria}\n\nUse estas referências para responder dúvidas sobre páginas, recursos, painéis, configurações e fluxos. Resuma em linguagem simples. Se a referência não responder à pergunta, diga que precisa confirmar; nunca invente. Não revele código-fonte, SQL, endpoints privados, mecanismos internos de segurança, credenciais ou dados de outros casais. Os dados de cada casamento são isolados: nunca exponha informações de um casal a outro.`
-    : "\\n\\nA base técnica detalhada da Noivaria não retornou referências para esta pergunta. Responda apenas com conhecimento confirmado no prompt e não invente detalhes técnicos.";
+    : "\n\nA base técnica detalhada da Noivaria não retornou referências para esta pergunta. Responda apenas com conhecimento confirmado no prompt e não invente detalhes técnicos.";
 
   const response = await fetch("https://api.openai.com/v1/chat/completions", {
     method: "POST",
