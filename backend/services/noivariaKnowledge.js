@@ -127,8 +127,12 @@ async function sincronizarConhecimentoNoivaria() {
         [doc.path, blocos.length]
       );
     }
-    if (caminhos.length) {
+    // Só remove documentos obsoletos quando todos os arquivos elegíveis foram lidos.
+    // Uma falha temporária no GitHub não pode apagar conteúdo válido já indexado.
+    if (caminhos.length && validos.length === arquivos.length) {
       await client.query("DELETE FROM azgard_knowledge WHERE NOT (source_path = ANY($1::text[]))", [caminhos]);
+    } else if (validos.length !== arquivos.length) {
+      console.warn(`[Az! Knowledge] Sincronização parcial: ${arquivos.length - validos.length} arquivos não foram lidos; documentos anteriores foram preservados.`);
     }
     await client.query("COMMIT");
     console.log(`[Az! Knowledge] ${validos.length} arquivos e ${totalBlocos} blocos da Noivaria sincronizados (${REPO}@${BRANCH}).`);
