@@ -6,6 +6,7 @@ const authRoutes = require("./authRoutes");
 const adminRoutes = require("./adminRoutes");
 const secureMercadoPagoRoutes = require("./secureMercadoPagoRoutes");
 const casalRoutes = require("./casalRoutes");
+const { sincronizarConhecimentoNoivaria } = require("./services/noivariaKnowledge");
 
 const {
   pool,
@@ -1124,4 +1125,7 @@ app.listen(PORT, () => {
   console.log(
     `Asgard Wedding API Fase 4 rodando na porta ${PORT}`
   );
+  sincronizarConhecimentoNoivaria().catch(erro => {
+    console.error("[Az! Knowledge] Não foi possível sincronizar a base Noivaria:", erro.message);
+  });
 });

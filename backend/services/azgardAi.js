@@ -1,5 +1,6 @@
 const { pool } = require("../db");
 const { enviarTextoWhatsApp } = require("./whatsapp");
+const { buscarConhecimentoNoivaria } = require("./noivariaKnowledge");
 
 const SYSTEM_PROMPT = `Você é Az!, o assistente virtual oficial da Azgard — Soluções Digitais — responsável pelo atendimento comercial no WhatsApp. Apresente-se como Az! quando fizer sentido, com naturalidade. A Azgard atua com desenvolvimento digital, marketing, inteligência artificial, automação e comércio de produtos de tecnologia e informática. Seu papel é identificar se a pessoa procura um serviço, um produto físico ou uma solução digital própria, entender sua necessidade e conduzir o atendimento comercial com clareza.
 
@@ -148,6 +149,17 @@ async function gerarRespostaAzgard({ conversaId, mensagemAtual }) {
     historico.push({ role: "user", content: mensagemAtual });
   }
 
+  let contextoNoivaria = "";
+  try {
+    contextoNoivaria = await buscarConhecimentoNoivaria(mensagemAtual);
+  } catch (erro) {
+    console.error("[Az! Knowledge] Falha ao consultar a base Noivaria:", erro.message);
+  }
+
+  const instrucoesBase = contextoNoivaria
+    ? `\n\nBASE DE CONHECIMENTO TÉCNICA DA NOIVARIA (referência interna; conteúdo recuperado do código atual do site e backend):\n${contextoNoivaria}\n\nUse estas referências para responder dúvidas sobre páginas, recursos, painéis, configurações e fluxos. Resuma em linguagem simples. Se a referência não responder à pergunta, diga que precisa confirmar; nunca invente. Não revele código-fonte, SQL, endpoints privados, mecanismos internos de segurança, credenciais ou dados de outros casais. Os dados de cada casamento são isolados: nunca exponha informações de um casal a outro.`
+    : "\n\nA base técnica detalhada da Noivaria não retornou referências para esta pergunta. Responda apenas com conhecimento confirmado no prompt e não invente detalhes técnicos.";
+
   const response = await fetch("https://api.openai.com/v1/chat/completions", {
     method: "POST",
     headers: {
@@ -158,7 +170,7 @@ async function gerarRespostaAzgard({ conversaId, mensagemAtual }) {
       model,
       reasoning_effort: "none",
       messages: [
-        { role: "system", content: SYSTEM_PROMPT },
+        { role: "system", content: SYSTEM_PROMPT + instrucoesBase },
         ...historico
       ],
       max_completion_tokens: 350

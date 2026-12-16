@@ -3,6 +3,7 @@ const crypto = require("crypto");
 const { pool } = require("./db");
 const { autenticar, somenteAdmin } = require("./middleware/auth");
 const { hashSenha } = require("./services/senha");
+const { sincronizarConhecimentoNoivaria } = require("./services/noivariaKnowledge");
 
 const router = express.Router();
 router.use("/api/admin", autenticar, somenteAdmin);
@@ -1089,6 +1090,31 @@ router.post("/api/admin/whatsapp/mensagens", async (req, res) => {
       subcodigoMeta: erro.metaSubcode || null,
       tipoMeta: erro.metaType || null
     });
+  }
+});
+
+router.get("/api/admin/az/knowledge/status", async (req, res) => {
+  try {
+    const { rows } = await pool.query(
+      `SELECT COUNT(DISTINCT source_path)::int AS arquivos,
+              COUNT(*)::int AS blocos,
+              MAX(indexed_at) AS ultima_sincronizacao
+       FROM azgard_knowledge`
+    );
+    return res.json(rows[0]);
+  } catch (erro) {
+    console.error("Erro status base Az!:", erro);
+    return res.status(500).json({ erro: "Não foi possível consultar a base de conhecimento." });
+  }
+});
+
+router.post("/api/admin/az/knowledge/sync", async (req, res) => {
+  try {
+    const resultado = await sincronizarConhecimentoNoivaria();
+    return res.json({ ok: true, ...resultado });
+  } catch (erro) {
+    console.error("Erro sincronização base Az!:", erro);
+    return res.status(500).json({ erro: erro.message || "Não foi possível sincronizar a base." });
   }
 });
 
