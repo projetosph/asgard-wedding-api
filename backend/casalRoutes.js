@@ -925,7 +925,7 @@ router.delete("/api/casal/pagamentos/:id", async (req, res) => {
       `DELETE FROM casamento_pagamentos
        WHERE id = $1
          AND casamento_id = $2
-         AND status IN ('expired', 'cancelled', 'rejected', 'failed')
+         AND status IN ('expired', 'canceled', 'cancelled', 'rejected', 'failed')
        RETURNING id`,
       [pagamentoId, casamentoId]
     );
