@@ -374,10 +374,13 @@ function renderPagamentos() {
           <th>Forma</th>
           <th>Valor</th>
           <th>Status</th>
+          <th>Ação</th>
         </tr>
       </thead>
       <tbody>
-        ${pagamentos.map((p) => `
+        ${pagamentos.map((p) => {
+          const podeExcluir = ["expired", "cancelled", "rejected", "failed"].includes(String(p.status || "").toLowerCase()) && !p.aplicado_em;
+          return `
           <tr>
             <td>${dataHora(p.criado_em)}</td>
             <td>${escapeHtml(p.pagador_nome || "—")}</td>
@@ -388,11 +391,29 @@ function renderPagamentos() {
             <td class="${p.status === "processed" ? "status-ok" : ""}">
               ${escapeHtml(statusPagamento(p))}
             </td>
+            <td>${podeExcluir ? `<button type="button" class="danger-text-btn" data-pagamento-delete="${Number(p.id)}">APAGAR</button>` : "—"}</td>
           </tr>
-        `).join("")}
+        `;
+        }).join("")}
       </tbody>
     </table>
   `;
+}
+
+  container.querySelectorAll("[data-pagamento-delete]").forEach((botao) => {
+    botao.addEventListener("click", () => excluirPagamento(botao.dataset.pagamentoDelete));
+  });
+}
+
+async function excluirPagamento(id) {
+  if (!confirm("Apagar este registro de pagamento? Esta ação não pode ser desfeita. Somente tentativas encerradas e não pagas podem ser removidas.")) return;
+
+  try {
+    await api(`/api/casal/pagamentos/${encodeURIComponent(id)}`, { method: "DELETE" });
+    await carregarTudo();
+  } catch (e) {
+    alert(e.message || "Não foi possível apagar este registro.");
+  }
 }
 
 function renderPresencas() {
