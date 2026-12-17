@@ -379,7 +379,7 @@ function renderPagamentos() {
       </thead>
       <tbody>
         ${pagamentos.map((p) => {
-          const podeExcluir = ["expired", "cancelled", "rejected", "failed"].includes(String(p.status || "").trim().toLowerCase());
+          const podeExcluir = ["expired", "canceled", "cancelled", "rejected", "failed"].includes(String(p.status || "").trim().toLowerCase());
           return `
           <tr>
             <td>${dataHora(p.criado_em)}</td>
