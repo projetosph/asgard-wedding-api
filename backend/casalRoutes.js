@@ -919,20 +919,20 @@ router.delete("/api/casal/pagamentos/:id", async (req, res) => {
       return res.status(400).json({ erro: "Pagamento inválido." });
     }
 
-    // Apenas registros de tentativas encerradas e não creditadas podem ser apagados.
-    // Pagamentos aprovados, pendentes ou ainda sujeitos a atualização do webhook são preservados.
+    // Permite remover tentativas encerradas e registros processados do histórico deste casamento.
+    // A exclusão não cancela nem estorna a transação no Mercado Pago; pendentes continuam protegidos.
     const { rows } = await pool.query(
       `DELETE FROM casamento_pagamentos
        WHERE id = $1
          AND casamento_id = $2
-         AND status IN ('expired', 'canceled', 'cancelled', 'rejected', 'failed')
+         AND status IN ('expired', 'canceled', 'cancelled', 'rejected', 'failed', 'processed')
        RETURNING id`,
       [pagamentoId, casamentoId]
     );
 
     if (!rows[0]) {
       return res.status(409).json({
-        erro: "Este registro não pode ser apagado. Somente tentativas encerradas e não creditadas podem ser removidas."
+        erro: "Este registro não pode ser excluído. Pagamentos pendentes continuam protegidos."
       });
     }
 
