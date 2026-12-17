@@ -379,3 +379,27 @@ html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--bg);
     max-height:190px;
   }
 }
+
+.payment-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #a34b4b;
+  font: 400 22px/1 Arial, sans-serif;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease;
+}
+.payment-delete-btn:hover {
+  background: #f7e9e7;
+  color: #7f2929;
+}
+.payment-delete-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
