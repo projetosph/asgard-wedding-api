@@ -398,7 +398,6 @@ function renderPagamentos() {
       </tbody>
     </table>
   `;
-}
 
   container.querySelectorAll("[data-pagamento-delete]").forEach((botao) => {
     botao.addEventListener("click", () => excluirPagamento(botao.dataset.pagamentoDelete));
