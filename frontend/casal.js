@@ -379,7 +379,7 @@ function renderPagamentos() {
       </thead>
       <tbody>
         ${pagamentos.map((p) => {
-          const podeExcluir = ["expired", "canceled", "cancelled", "rejected", "failed"].includes(String(p.status || "").trim().toLowerCase());
+          const podeExcluir = ["expired", "canceled", "cancelled", "rejected", "failed", "processed"].includes(String(p.status || "").trim().toLowerCase());
           return `
           <tr>
             <td>${dataHora(p.criado_em)}</td>
@@ -391,7 +391,7 @@ function renderPagamentos() {
             <td class="${p.status === "processed" ? "status-ok" : ""}">
               ${escapeHtml(statusPagamento(p))}
             </td>
-            <td>${podeExcluir ? `<button type="button" class="danger-text-btn" data-pagamento-delete="${Number(p.id)}">APAGAR</button>` : "—"}</td>
+            <td>${podeExcluir ? `<button type="button" class="payment-delete-btn" data-pagamento-delete="${Number(p.id)}" title="Excluir registro" aria-label="Excluir registro de pagamento">×</button>` : "—"}</td>
           </tr>
         `;
         }).join("")}
@@ -405,7 +405,7 @@ function renderPagamentos() {
 }
 
 async function excluirPagamento(id) {
-  if (!confirm("Apagar este registro de pagamento? Esta ação não pode ser desfeita. Somente tentativas encerradas e não pagas podem ser removidas.")) return;
+  if (!confirm("Excluir este registro do histórico? Esta ação não pode ser desfeita. Se o pagamento foi aprovado, a exclusão remove apenas o registro do painel: não cancela nem estorna a transação no Mercado Pago.")) return;
 
   try {
     await api(`/api/casal/pagamentos/${encodeURIComponent(id)}`, { method: "DELETE" });
