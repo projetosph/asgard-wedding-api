@@ -926,7 +926,6 @@ router.delete("/api/casal/pagamentos/:id", async (req, res) => {
        WHERE id = $1
          AND casamento_id = $2
          AND status IN ('expired', 'cancelled', 'rejected', 'failed')
-         AND aplicado_em IS NULL
        RETURNING id`,
       [pagamentoId, casamentoId]
     );
