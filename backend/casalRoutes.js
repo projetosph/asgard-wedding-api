@@ -910,6 +910,40 @@ router.delete("/api/casal/presentes/:id", async (req, res) => {
   }
 });
 
+router.delete("/api/casal/pagamentos/:id", async (req, res) => {
+  try {
+    const casamentoId = casamentoIdDoUsuario(req);
+    const pagamentoId = Number(req.params.id);
+
+    if (!Number.isSafeInteger(pagamentoId) || pagamentoId <= 0) {
+      return res.status(400).json({ erro: "Pagamento inválido." });
+    }
+
+    // Apenas registros de tentativas encerradas e não creditadas podem ser apagados.
+    // Pagamentos aprovados, pendentes ou ainda sujeitos a atualização do webhook são preservados.
+    const { rows } = await pool.query(
+      `DELETE FROM casamento_pagamentos
+       WHERE id = $1
+         AND casamento_id = $2
+         AND status IN ('expired', 'cancelled', 'rejected', 'failed')
+         AND aplicado_em IS NULL
+       RETURNING id`,
+      [pagamentoId, casamentoId]
+    );
+
+    if (!rows[0]) {
+      return res.status(409).json({
+        erro: "Este registro não pode ser apagado. Somente tentativas encerradas e não creditadas podem ser removidas."
+      });
+    }
+
+    return res.json({ removido: true, id: rows[0].id });
+  } catch (erro) {
+    console.error("Erro excluir histórico de pagamento:", erro);
+    return res.status(500).json({ erro: "Não foi possível excluir o histórico de pagamento." });
+  }
+});
+
 router.delete("/api/casal/presencas/:id", async (req, res) => {
   try {
     const casamentoId = casamentoIdDoUsuario(req);
