@@ -1,151 +1,23 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Noivaria — sites personalizados para casamentos com lista de presença, presentes, recados, fotos, música e pagamentos integrados.">
-  <meta name="theme-color" content="#214c3a">
-  <title>Noivaria | Tudo para o seu casamento em um só lugar</title>
-  <link rel="icon" type="image/svg+xml" href="assets/branding/noivaria-logo.svg">
-  <link rel="apple-touch-icon" href="assets/branding/noivaria-logo.svg">
-  <link rel="stylesheet" href="lobby.css">
-</head>
-<body>
-  <header class="header">
-    <a class="brand" href="./" aria-label="Noivaria - página inicial">
-      <img class="brand-logo" src="assets/branding/noivaria-logo.svg" alt="" aria-hidden="true">
-      <span class="brand-copy">
-        <strong>NOIVARIA</strong>
-        <small>por Azgard</small>
-      </span>
-    </a>
-
-    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu">☰</button>
-
-    <nav class="nav" id="menu">
-      <a href="#recursos">Recursos</a>
-      <a href="#como-funciona">Como funciona</a>
-      <a href="#demonstracao">Modelos</a>
-      <a href="#video">Vídeo</a>
-      <a class="nav-login" href="casal-login.html">Área do casal</a>
-      <button class="nav-budget" type="button" data-whatsapp>Fazer orçamento</button>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-content">
-        <span class="eyebrow">SEU CASAMENTO. SEU ESPAÇO. SUA HISTÓRIA.</span>
-        <h1>Tudo o que seus convidados precisam, <em>em um só lugar.</em></h1>
-        <p class="hero-text">
-          Presença, presentes, recados, galeria, músicas, localização e pagamentos
-          reunidos em um site elegante, personalizado e fácil de compartilhar.
-        </p>
-
-        <div class="hero-actions">
-          <button class="btn btn-primary" type="button" data-whatsapp>CRIAR MEU SITE</button>
-          <a class="btn btn-secondary" href="#demonstracao">VER MODELOS</a>
-        </div>
-
-        <div class="hero-trust">
-          <span>✓ Personalizado</span>
-          <span>✓ Perfeito no celular</span>
-          <span>✓ Pagamentos integrados</span>
-        </div>
-      </div>
-
-      <div class="hero-media" id="video">
-        <div class="video-card">
-          <div class="video-card-top">
-            <div class="video-brand">
-              <img src="assets/branding/noivaria-logo.svg" alt="">
-              <span>Conheça a Noivaria</span>
-            </div>
-            <span class="video-duration">VÍDEO EXPLICATIVO</span>
-          </div>
-          <div class="video-embed">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/ginjVMU5xU4"
-              title="Conheça a Noivaria — vídeo de apresentação"
-              loading="lazy"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen>
-            </iframe>
-          </div>
-        </div>
-        <div class="hero-floating-card">
-          <span class="floating-icon">♡</span>
-          <div><strong>Um link. Toda a experiência.</strong><small>Compartilhe com seus convidados.</small></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="quick-guide" aria-labelledby="quickGuideTitle">
-      <div class="quick-guide-heading">
-        <span class="section-kicker">ENTENDA EM POUCOS PASSOS</span>
-        <h2 id="quickGuideTitle">Tem dúvida de como funciona?</h2>
-        <p>O vídeo acima mostra a experiência completa. Aqui vai um resumo das duas partes que mais geram dúvidas.</p>
-      </div>
-
-      <div class="quick-guide-grid">
-        <article class="quick-guide-card">
-          <span class="quick-guide-number">01</span>
-          <div>
-            <h3>Lista de presentes</h3>
-            <p>O casal monta a própria lista no painel. O convidado escolhe um presente e pode contribuir com o valor total ou parcial. O pagamento é feito por PIX ou cartão e cai diretamente na conta Mercado Pago conectada pelo casal.</p>
-            <small>Se houver um link de loja, o convidado também pode usar <strong>Ver produto</strong> para conhecer o item original.</small>
-          </div>
-        </article>
-
-        <article class="quick-guide-card">
-          <span class="quick-guide-number">02</span>
-          <div>
-            <h3>Lista de presença</h3>
-            <p>Os convidados confirmam presença pelo próprio site. As confirmações aparecem automaticamente no painel dos noivos, organizadas em uma única lista.</p>
-            <small>Quando quiser, o casal pode <strong>baixar e imprimir a lista de confirmados em PDF</strong> diretamente pelo painel.</small>
-          </div>
-        </article>
-      </div>
-
-      <a class="quick-guide-video-link" href="#video">↑ O vídeo acima mostra todos os recursos com mais detalhes.</a>
-    </section>
-
-    <section class="section" id="recursos">
-      <div class="section-heading">
-        <span class="section-kicker">TUDO CONECTADO</span>
-        <h2>Um site completo para o seu casamento</h2>
-        <p>Recursos pensados para facilitar a organização e deixar a experiência dos convidados muito mais simples.</p>
-      </div>
-
-      <div class="features-grid">
-        <article class="feature"><div class="icon">✓</div><h3>Lista de Presença</h3><p>Confirmação pelo próprio site e acompanhamento pelo painel.</p></article>
-        <article class="feature"><div class="icon">◇</div><h3>Lista de Presentes</h3><p>Presentes, experiências e cotas com pagamentos integrados.</p></article>
-        <article class="feature"><div class="icon">♡</div><h3>Recados</h3><p>Um espaço especial para mensagens de familiares e amigos.</p></article>
-        <article class="feature"><div class="icon">▣</div><h3>Galeria de Fotos</h3><p>Fotos do casal reunidas dentro do site com uma apresentação elegante.</p></article>
-        <article class="feature"><div class="icon">♪</div><h3>Música no Site</h3><p>Uma trilha escolhida pelo casal para personalizar a experiência.</p></article>
-        <article class="feature"><div class="icon">⌖</div><h3>Localização</h3><p>Endereço, mapa e acesso rápido à localização do evento.</p></article>
-        <article class="feature"><div class="icon">◷</div><h3>Contagem Regressiva</h3><p>Um contador personalizado até o grande dia.</p></article>
-        <article class="feature"><div class="icon">▤</div><h3>Painel do Casal</h3><p>Presentes, pagamentos, presenças e informações em uma área exclusiva.</p></article>
-        <article class="feature"><div class="icon">✦</div><h3>Personalização</h3><p>Identidade visual, informações e modelo preparados para cada casamento.</p></article>
-      </div>
-    </section>
-
-    <section class="section process-section" id="como-funciona">
-      <div class="process-copy">
-        <span class="section-kicker light-kicker">SIMPLES PARA O CASAL</span>
-        <h2>Da escolha do modelo ao grande dia.</h2>
-        <p>A Noivaria cuida da parte digital para vocês aproveitarem o que realmente importa.</p>
-      </div>
-      <div class="steps">
-        <article><span class="step-number">01</span><h3>Escolha o estilo</h3><p>Conheça nossos modelos e escolha a identidade do site.</p></article>
-        <article><span class="step-number">02</span><h3>Personalizamos</h3><p>Incluímos dados, conteúdo e recursos do casamento.</p></article>
-        <article><span class="step-number">03</span><h3>Conecte os pagamentos</h3><p>O casal conecta sua própria conta Mercado Pago.</p></article>
-        <article><span class="step-number">04</span><h3>Compartilhe</h3><p>Envie o link aos convidados e acompanhe tudo pelo painel.</p></article>
-      </div>
-    </section>
-
-    <section class="section models-section" id="demonstracao">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Noivaria | Tudo para o seu casamento em um só lugar</title>
+<meta name="description" content="Noivaria: sites de casamento com confirmação de presença, lista de presentes, recados, fotos e música. Pagamento por PIX ou cartão, direto na conta do casal.">
+<meta name="theme-color" content="#214c3a">
+<link rel="icon" type="image/svg+xml" href="assets/branding/noivaria-logo.svg">
+<link rel="stylesheet" href="home.css"></head><body>
+<div id="prog"></div>
+<header id="hd"><a class="brand" href="#top"><img src="assets/branding/noivaria-logo.svg" alt=""><span>NOIVARIA<small>POR AZGARD</small></span></a><nav class="hnav"><a href="#historia">Como é</a><a href="#video">Vídeo</a><a href="#demonstracao">Modelos</a><a href="casal-login.html">Área do casal</a><a class="pill" href="https://wa.me/5575999207455?text=Ol%C3%A1!%20Conheci%20a%20Noivaria%20e%20gostaria%20de%20fazer%20um%20or%C3%A7amento%20para%20um%20site%20de%20casamento.">Orçamento</a></nav></header>
+<section class="hero" id="top">
+<div class="orb" style="width:520px;height:520px;right:-160px;top:-180px" data-p=".25"></div><div class="orb" style="width:340px;height:340px;left:-120px;bottom:-140px" data-p="-.15"></div>
+<div><span class="kick rv">SEU CASAMENTO. SEU SITE.</span><h1 class="serif rv d1">Seus convidados vão amar <em>o seu site de casamento.</em></h1><p class="rv d2">Presença confirmada, presentes pagos por PIX ou cartão e o dinheiro direto na sua conta. Tudo em um link.</p>
+<div class="btns rv d3"><a class="btn b1" href="https://wa.me/5575999207455?text=Ol%C3%A1!%20Conheci%20a%20Noivaria%20e%20gostaria%20de%20fazer%20um%20or%C3%A7amento%20para%20um%20site%20de%20casamento.">QUERO O MEU SITE</a><a class="btn b2" href="#historia">VER NA PRÁTICA ↓</a></div></div>
+<div class="hshot rv d2"><div class="browser" id="hb"><div class="bar"><i></i><i></i><i></i></div><img src="assets/site/home.jpg" alt="Site de casamento"></div>
+<div class="float" style="left:-30px;bottom:30%" data-p=".12"><b>✓</b>6 confirmados</div><div class="float" style="right:-14px;bottom:14%" data-p="-.1"><b>♡</b>Presente recebido</div></div>
+<div class="scroll">ROLE</div></section>
+<section class="story" id="historia"><div class="steps"><article class="step" data-i="0"><span class="kick">UM LINK SÓ</span><h3>O site com a cara de vocês</h3><p>Fotos, data, local, contagem regressiva, música e recados. Tudo reunido em um endereço bonito para enviar no WhatsApp.</p><div class="mshot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/site/home.jpg" alt="O site com a cara de vocês" loading="lazy"></div></article><article class="step" data-i="1"><span class="kick">PRESENÇA</span><h3>Confirmação em segundos</h3><p>Seus convidados confirmam pelo celular e você sabe exatamente quem vai. Sem planilha e sem ficar perguntando.</p><div class="mshot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/site/pres.jpg" alt="Confirmação em segundos" loading="lazy"></div></article><article class="step" data-i="2"><span class="kick">PRESENTES</span><h3>Uma lista que dá gosto de escolher</h3><p>Presentes que vocês escolheram, ou uma contribuição livre. O convidado paga o valor inteiro ou só uma parte.</p><div class="mshot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/site/lista.jpg" alt="Uma lista que dá gosto de escolher" loading="lazy"></div></article><article class="step" data-i="3"><span class="kick">PAGAMENTO</span><h3>O dinheiro cai na sua conta</h3><p>PIX ou cartão em até 3x sem juros, direto na sua conta Mercado Pago. Os convidados pagam do jeito mais fácil.</p><div class="mshot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/site/check.jpg" alt="O dinheiro cai na sua conta" loading="lazy"></div></article></div><div class="stage"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><div class="view"><img class="slide on" data-i="0" src="assets/site/home.jpg" alt=""><img class="slide" data-i="1" src="assets/site/pres.jpg" alt=""><img class="slide" data-i="2" src="assets/site/lista.jpg" alt=""><img class="slide" data-i="3" src="assets/site/check.jpg" alt=""></div><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div></div></section>
+<section class="band"><div class="rv"><b data-n="1">0</b><span>link para todos os convidados</span></div><div class="rv d1"><b data-n="3" data-s="x">0</b><span>no cartão, sem juros</span></div><div class="rv d2"><b>PIX</b><span>e cartão, do jeito mais fácil</span></div><div class="rv d3"><b data-n="100" data-s="%">0</b><span>do presente na sua conta</span></div></section>
+<section class="vid" id="video"><span class="kick rv">VEJA FUNCIONANDO</span><h2 class="rv d1">Tudo que o casal precisa saber!</h2><div class="vbox rv d2"><iframe src="https://www.youtube-nocookie.com/embed/ginjVMU5xU4" title="Vídeo da Noivaria" loading="lazy" allowfullscreen></iframe></div></section>
+<section class="section models-section" id="demonstracao">
       <div class="section-heading">
         <span class="section-kicker">MODELOS</span>
         <h2>Uma identidade para cada história</h2>
@@ -196,28 +68,8 @@
         </div>
       </article>
     </section>
-
-    <section class="cta">
-      <div class="cta-brand">
-        <span class="cta-logo-wrap">
-          <img src="assets/branding/noivaria-logo.svg" alt="" class="cta-logo">
-        </span>
-        <div class="cta-brand-copy">
-          <span class="section-kicker light-kicker">NOIVARIA · POR AZGARD</span>
-          <strong>Vamos criar o seu?</strong>
-        </div>
-      </div>
-
-      <h2>Seu casamento merece um espaço só dele.</h2>
-      <p>Conte para a gente como será o grande dia. Criamos uma experiência bonita, organizada e feita para ser compartilhada.</p>
-
-      <div class="cta-actions">
-        <button class="btn btn-light" type="button" data-whatsapp>FALAR NO WHATSAPP</button>
-        <a class="cta-secondary-link" href="#demonstracao">REVER OS MODELOS ↑</a>
-      </div>
-    </section>
-
-    <section class="client-area">
+<section class="cta"><div class="orb" style="width:600px;height:600px;right:-250px;top:-250px" data-p=".2"></div><span class="kick rv" style="color:#a9c7b4">VAMOS CRIAR O SEU?</span><h2 class="serif rv d1">Seu casamento merece um site só dele.</h2><p class="rv d2">Conte como será o grande dia e receba um orçamento. A gente cuida do resto.</p><a class="btn wa rv d3" href="https://wa.me/5575999207455?text=Ol%C3%A1!%20Conheci%20a%20Noivaria%20e%20gostaria%20de%20fazer%20um%20or%C3%A7amento%20para%20um%20site%20de%20casamento."><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path fill-rule="evenodd" d="M12 2a9.86 9.86 0 0 0-8.46 14.93L2 22l5.2-1.49A9.99 9.99 0 1 0 12 2Zm0 17.98a8 8 0 0 1-4.08-1.1l-.29-.17-3.08.88.91-3-.19-.31A8 8 0 1 1 12 19.98Z"/></svg>FALAR NO WHATSAPP</a></section>
+<section class="client-area">
       <div>
         <span class="section-kicker">JÁ É CLIENTE?</span>
         <h2>Acesse sua área</h2>
@@ -228,9 +80,7 @@
         <a class="admin-access" href="admin-login.html">Acesso administrativo</a>
       </div>
     </section>
-  </main>
-
-  <footer class="footer">
+<footer class="footer">
     <div class="footer-inner">
       <div class="footer-copy">
         <div class="footer-brand">
@@ -245,16 +95,15 @@
         <a href="https://wa.me/5575999207455" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.86 9.86 0 0 0-8.46 14.93L2 22l5.2-1.49A9.99 9.99 0 1 0 12 2Zm0 17.98a8 8 0 0 1-4.08-1.1l-.29-.17-3.08.88.91-3-.19-.31A8 8 0 1 1 12 19.98Zm4.39-5.99c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.64-1.2-1.42-1.34-1.66-.14-.24-.01-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.09 3.62.57.25 1.02.39 1.37.5.58.18 1.1.16 1.51.1.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/></svg>
         </a>
-        <a href="https://www.instagram.com/azgard.br?stkn=MXA4dHZtNnd3aTI1Mg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+        <a href="https://www.instagram.com/azgard.br" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.1a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z"/></svg>
         </a>
-        <a href="https://www.facebook.com/people/Azgard-Solu%C3%A7%C3%B5es-Digitais/61575165721932/?mibextid=wwXIfr&rdid=OC62yg32hqhWkWQX&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F19WMXVyN5B%2F%3Fmibextid%3DwwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+        <a href="https://www.facebook.com/people/Azgard-Solu%C3%A7%C3%B5es-Digitais/61575165721932/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.45h-1.25c-1.24 0-1.62.77-1.62 1.55V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12Z"/></svg>
         </a>
       </div>
     </div>
   </footer>
-
-  <script src="lobby.js"></script>
-</body>
-</html>
+<a id="wa" href="https://wa.me/5575999207455?text=Ol%C3%A1!%20Conheci%20a%20Noivaria%20e%20gostaria%20de%20fazer%20um%20or%C3%A7amento%20para%20um%20site%20de%20casamento." aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a9.86 9.86 0 0 0-8.46 14.93L2 22l5.2-1.49A9.99 9.99 0 1 0 12 2Zm4.39 11.99c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.64-1.2-1.42-1.34-1.66-.14-.24-.01-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.09 3.62.57.25 1.02.39 1.37.5.58.18 1.1.16 1.51.1.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/></svg></a>
+<script src="lobby.js"></script>
+<script src="home.js"></script></body></html>
